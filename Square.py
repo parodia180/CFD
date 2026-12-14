@@ -118,10 +118,10 @@ for n in range(0, n_t):
     pred_p_x[1:n_y-1,n_x-1] = pred_p_x[1:n_y-1,n_x-2]
     pred_p_y[1:n_y-1,n_x-1] = pred_p_y[1:n_y-1,n_x-2]
     #square boundary
-    pred_rho[n_b_f:n_t_f+1,n_l_f-1] = (4*rho[n_b_f:n_t_f+1,n_l_f-2]-rho[n_b_f:n_t_f+1,n_l_f-3])/3 + 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_l_f-2]+4*u[n_b_f:n_t_f+1,n_l_f-3]-u[n_b_f:n_t_f+1,n_l_f-4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_l_f-3]-v[n_b_f-1:n_t_f,n_l_f-3])+4*(v[n_b_f+1:n_t_f+2,n_l_f-2]-v[n_b_f-1:n_t_f,n_l_f-2])) - 3*(v[n_b_f+1:n_t_f+2,n_l_f-1]-v[n_b_f-1:n_t_f,n_l_f-1])
-    pred_rho[n_b_f:n_t_f+1,n_r_f+1] = (4*rho[n_b_f:n_t_f+1,n_r_f+2]-rho[n_b_f:n_t_f+1,n_r_f+3])/3 - 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_r_f+2]+4*u[n_b_f:n_t_f+1,n_r_f+3]-u[n_b_f:n_t_f+1,n_r_f+4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_r_f+3]-v[n_b_f-1:n_t_f,n_r_f+3])+4*(v[n_b_f+1:n_t_f+2,n_r_f+2]-v[n_b_f-1:n_t_f,n_r_f+2])) - 3*(v[n_b_f+1:n_t_f+2,n_r_f+1]-v[n_b_f-1:n_t_f,n_r_f+1])
-    pred_rho[n_t_f+1,n_l_f:n_r_f+1] = (4*rho[n_t_f+2,n_l_f:n_r_f+1]-rho[n_t_f+3,n_l_f:n_r_f+1])/3 - 8/9*a_13*(-5*v[n_t_f+2,n_l_f:n_r_f+1]+4*v[n_t_f+3,n_l_f:n_r_f+1]-v[n_t_f+4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_t_f+3,n_l_f+1:n_r_f+2]-u[n_t_f+3,n_l_f-1:n_r_f])+4*(u[n_t_f+2,n_l_f+1:n_r_f+2]-u[n_t_f+2,n_l_f-1:n_r_f])) - 3*(u[n_t_f+1,n_l_f+1:n_r_f+2]-u[n_t_f+1,n_l_f-1:n_r_f])
-    pred_rho[n_b_f-1,n_l_f:n_r_f+1] = (4*rho[n_b_f-2,n_l_f:n_r_f+1]-rho[n_b_f-3,n_l_f:n_r_f+1])/3 + 8/9*a_13*(-5*v[n_b_f-2,n_l_f:n_r_f+1]+4*v[n_b_f-3,n_l_f:n_r_f+1]-v[n_b_f-4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_b_f-3,n_l_f+1:n_r_f+2]-u[n_b_f-3,n_l_f-1:n_r_f])+4*(u[n_b_f-2,n_l_f+1:n_r_f+2]-u[n_b_f-2,n_l_f-1:n_r_f])) - 3*(u[n_b_f-1,n_l_f+1:n_r_f+2]-u[n_b_f-1,n_l_f-1:n_r_f])
+    pred_rho[n_b_f:n_t_f+1,n_l_f-1] = (4*rho[n_b_f:n_t_f+1,n_l_f-2]-rho[n_b_f:n_t_f+1,n_l_f-3])/3 + 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_l_f-2]+4*u[n_b_f:n_t_f+1,n_l_f-3]-u[n_b_f:n_t_f+1,n_l_f-4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_l_f-3]-v[n_b_f-1:n_t_f,n_l_f-3])+4*(v[n_b_f+1:n_t_f+2,n_l_f-2]-v[n_b_f-1:n_t_f,n_l_f-2]) - 3*(v[n_b_f+1:n_t_f+2,n_l_f-1]-v[n_b_f-1:n_t_f,n_l_f-1]))
+    pred_rho[n_b_f:n_t_f+1,n_r_f+1] = (4*rho[n_b_f:n_t_f+1,n_r_f+2]-rho[n_b_f:n_t_f+1,n_r_f+3])/3 - 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_r_f+2]+4*u[n_b_f:n_t_f+1,n_r_f+3]-u[n_b_f:n_t_f+1,n_r_f+4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_r_f+3]-v[n_b_f-1:n_t_f,n_r_f+3])+4*(v[n_b_f+1:n_t_f+2,n_r_f+2]-v[n_b_f-1:n_t_f,n_r_f+2]) - 3*(v[n_b_f+1:n_t_f+2,n_r_f+1]-v[n_b_f-1:n_t_f,n_r_f+1]))
+    pred_rho[n_t_f+1,n_l_f:n_r_f+1] = (4*rho[n_t_f+2,n_l_f:n_r_f+1]-rho[n_t_f+3,n_l_f:n_r_f+1])/3 - 8/9*a_13*(-5*v[n_t_f+2,n_l_f:n_r_f+1]+4*v[n_t_f+3,n_l_f:n_r_f+1]-v[n_t_f+4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_t_f+3,n_l_f+1:n_r_f+2]-u[n_t_f+3,n_l_f-1:n_r_f])+4*(u[n_t_f+2,n_l_f+1:n_r_f+2]-u[n_t_f+2,n_l_f-1:n_r_f]) - 3*(u[n_t_f+1,n_l_f+1:n_r_f+2]-u[n_t_f+1,n_l_f-1:n_r_f]))
+    pred_rho[n_b_f-1,n_l_f:n_r_f+1] = (4*rho[n_b_f-2,n_l_f:n_r_f+1]-rho[n_b_f-3,n_l_f:n_r_f+1])/3 + 8/9*a_13*(-5*v[n_b_f-2,n_l_f:n_r_f+1]+4*v[n_b_f-3,n_l_f:n_r_f+1]-v[n_b_f-4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_b_f-3,n_l_f+1:n_r_f+2]-u[n_b_f-3,n_l_f-1:n_r_f])+4*(u[n_b_f-2,n_l_f+1:n_r_f+2]-u[n_b_f-2,n_l_f-1:n_r_f]) - 3*(u[n_b_f-1,n_l_f+1:n_r_f+2]-u[n_b_f-1,n_l_f-1:n_r_f]))
     pred_rho[n_b_f-1,n_l_f-1] = 0.5*(pred_rho[n_b_f-1,n_l_f]+pred_rho[n_b_f,n_l_f-1])
     pred_rho[n_t_f+1,n_l_f-1] = 0.5*(pred_rho[n_t_f+1,n_l_f]+pred_rho[n_t_f,n_l_f-1])
     pred_rho[n_t_f+1,n_r_f+1] = 0.5*(pred_rho[n_t_f+1,n_r_f]+pred_rho[n_t_f,n_r_f+1])
@@ -150,10 +150,10 @@ for n in range(0, n_t):
     p_x[1:n_y-1,n_x-1] = p_x[1:n_y-1,n_x-2]
     p_y[1:n_y-1,n_x-1] = p_y[1:n_y-1,n_x-2]
     #square boundary
-    next_rho[n_b_f:n_t_f+1,n_l_f-1] = (4*pred_rho[n_b_f:n_t_f+1,n_l_f-2]-pred_rho[n_b_f:n_t_f+1,n_l_f-3])/3 + 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_l_f-2]+4*u[n_b_f:n_t_f+1,n_l_f-3]-u[n_b_f:n_t_f+1,n_l_f-4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_l_f-3]-v[n_b_f-1:n_t_f,n_l_f-3])+4*(v[n_b_f+1:n_t_f+2,n_l_f-2]-v[n_b_f-1:n_t_f,n_l_f-2])) - 3*(v[n_b_f+1:n_t_f+2,n_l_f-1]-v[n_b_f-1:n_t_f,n_l_f-1])
-    next_rho[n_b_f:n_t_f+1,n_r_f+1] = (4*pred_rho[n_b_f:n_t_f+1,n_r_f+2]-pred_rho[n_b_f:n_t_f+1,n_r_f+3])/3 - 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_r_f+2]+4*u[n_b_f:n_t_f+1,n_r_f+3]-u[n_b_f:n_t_f+1,n_r_f+4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_r_f+3]-v[n_b_f-1:n_t_f,n_r_f+3])+4*(v[n_b_f+1:n_t_f+2,n_r_f+2]-v[n_b_f-1:n_t_f,n_r_f+2])) - 3*(v[n_b_f+1:n_t_f+2,n_r_f+1]-v[n_b_f-1:n_t_f,n_r_f+1])
-    next_rho[n_t_f+1,n_l_f:n_r_f+1] = (4*pred_rho[n_t_f+2,n_l_f:n_r_f+1]-pred_rho[n_t_f+3,n_l_f:n_r_f+1])/3 - 8/9*a_13*(-5*v[n_t_f+2,n_l_f:n_r_f+1]+4*v[n_t_f+3,n_l_f:n_r_f+1]-v[n_t_f+4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_t_f+3,n_l_f+1:n_r_f+2]-u[n_t_f+3,n_l_f-1:n_r_f])+4*(u[n_t_f+2,n_l_f+1:n_r_f+2]-u[n_t_f+2,n_l_f-1:n_r_f])) - 3*(u[n_t_f+1,n_l_f+1:n_r_f+2]-u[n_t_f+1,n_l_f-1:n_r_f])
-    next_rho[n_b_f-1,n_l_f:n_r_f+1] = (4*pred_rho[n_b_f-2,n_l_f:n_r_f+1]-pred_rho[n_b_f-3,n_l_f:n_r_f+1])/3 + 8/9*a_13*(-5*v[n_b_f-2,n_l_f:n_r_f+1]+4*v[n_b_f-3,n_l_f:n_r_f+1]-v[n_b_f-4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_b_f-3,n_l_f+1:n_r_f+2]-u[n_b_f-3,n_l_f-1:n_r_f])+4*(u[n_b_f-2,n_l_f+1:n_r_f+2]-u[n_b_f-2,n_l_f-1:n_r_f])) - 3*(u[n_b_f-1,n_l_f+1:n_r_f+2]-u[n_b_f-1,n_l_f-1:n_r_f])
+    next_rho[n_b_f:n_t_f+1,n_l_f-1] = (4*pred_rho[n_b_f:n_t_f+1,n_l_f-2]-pred_rho[n_b_f:n_t_f+1,n_l_f-3])/3 + 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_l_f-2]+4*u[n_b_f:n_t_f+1,n_l_f-3]-u[n_b_f:n_t_f+1,n_l_f-4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_l_f-3]-v[n_b_f-1:n_t_f,n_l_f-3])+4*(v[n_b_f+1:n_t_f+2,n_l_f-2]-v[n_b_f-1:n_t_f,n_l_f-2]) - 3*(v[n_b_f+1:n_t_f+2,n_l_f-1]-v[n_b_f-1:n_t_f,n_l_f-1]))
+    next_rho[n_b_f:n_t_f+1,n_r_f+1] = (4*pred_rho[n_b_f:n_t_f+1,n_r_f+2]-pred_rho[n_b_f:n_t_f+1,n_r_f+3])/3 - 8/9*a_12*(-5*u[n_b_f:n_t_f+1,n_r_f+2]+4*u[n_b_f:n_t_f+1,n_r_f+3]-u[n_b_f:n_t_f+1,n_r_f+4]) - a_13/18*(-(v[n_b_f+1:n_t_f+2,n_r_f+3]-v[n_b_f-1:n_t_f,n_r_f+3])+4*(v[n_b_f+1:n_t_f+2,n_r_f+2]-v[n_b_f-1:n_t_f,n_r_f+2]) - 3*(v[n_b_f+1:n_t_f+2,n_r_f+1]-v[n_b_f-1:n_t_f,n_r_f+1]))
+    next_rho[n_t_f+1,n_l_f:n_r_f+1] = (4*pred_rho[n_t_f+2,n_l_f:n_r_f+1]-pred_rho[n_t_f+3,n_l_f:n_r_f+1])/3 - 8/9*a_13*(-5*v[n_t_f+2,n_l_f:n_r_f+1]+4*v[n_t_f+3,n_l_f:n_r_f+1]-v[n_t_f+4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_t_f+3,n_l_f+1:n_r_f+2]-u[n_t_f+3,n_l_f-1:n_r_f])+4*(u[n_t_f+2,n_l_f+1:n_r_f+2]-u[n_t_f+2,n_l_f-1:n_r_f]) - 3*(u[n_t_f+1,n_l_f+1:n_r_f+2]-u[n_t_f+1,n_l_f-1:n_r_f]))
+    next_rho[n_b_f-1,n_l_f:n_r_f+1] = (4*pred_rho[n_b_f-2,n_l_f:n_r_f+1]-pred_rho[n_b_f-3,n_l_f:n_r_f+1])/3 + 8/9*a_13*(-5*v[n_b_f-2,n_l_f:n_r_f+1]+4*v[n_b_f-3,n_l_f:n_r_f+1]-v[n_b_f-4,n_l_f:n_r_f+1]) - a_12/18*(-(u[n_b_f-3,n_l_f+1:n_r_f+2]-u[n_b_f-3,n_l_f-1:n_r_f])+4*(u[n_b_f-2,n_l_f+1:n_r_f+2]-u[n_b_f-2,n_l_f-1:n_r_f]) - 3*(u[n_b_f-1,n_l_f+1:n_r_f+2]-u[n_b_f-1,n_l_f-1:n_r_f]))
     next_rho[n_b_f-1,n_l_f-1] = 0.5*(next_rho[n_b_f-1,n_l_f]+next_rho[n_b_f,n_l_f-1])
     next_rho[n_t_f+1,n_l_f-1] = 0.5*(next_rho[n_t_f+1,n_l_f]+next_rho[n_t_f,n_l_f-1])
     next_rho[n_t_f+1,n_r_f+1] = 0.5*(next_rho[n_t_f+1,n_r_f]+next_rho[n_t_f,n_r_f+1])
@@ -174,7 +174,7 @@ for n in range(0, n_t):
         plt.pause(0.01)
 
 
-
+   
 
 
 plt.ioff()
